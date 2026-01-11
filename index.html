@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Photography | Editorial Edition</title>
+    
+    <!-- Fonts: High Fashion Serifs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,900;1,6..96,400&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons & Animation -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --accent: #d44000; /* International Orange */
+            --gray: #f4f4f4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-family: 'Jost', sans-serif; overflow-x: hidden; }
+
+        h1, h2, h3, .serif { font-family: 'Bodoni Moda', serif; }
+
+        /* --- LOADER --- */
+        #loader {
+            position: fixed; inset: 0; background: var(--text); z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            color: white; font-size: 3rem; font-family: 'Bodoni Moda';
+            transition: transform 1s ease-in-out;
+        }
+        
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 30px 5%; position: fixed; width: 100%; top: 0;
+            background: rgba(255,255,255,0.95); z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; color: var(--text); text-decoration: none; }
+        .nav-items a { margin-left: 40px; text-decoration: none; color: var(--text); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; font-weight: 600; position: relative; }
+        .nav-items a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--accent); transition: 0.3s; }
+        .nav-items a:hover::after { width: 100%; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; display: grid; grid-template-columns: 40% 60%;
+            padding-top: 80px; align-items: center;
+        }
+        .hero-text { padding: 0 10%; position: relative; z-index: 2; }
+        .hero-text h1 { font-size: 5.5rem; line-height: 0.9; margin-bottom: 30px; }
+        .hero-text p { font-size: 1rem; color: #666; margin-bottom: 40px; max-width: 300px; line-height: 1.6; }
+        .hero-img { height: 100%; width: 100%; object-fit: cover; filter: grayscale(100%); transition: 1s; }
+        .hero:hover .hero-img { filter: grayscale(0%); }
+        
+        .btn-fashion {
+            padding: 15px 40px; background: var(--text); color: white; 
+            text-transform: uppercase; letter-spacing: 2px; text-decoration: none;
+            font-size: 0.8rem; transition: 0.3s; display: inline-block;
+        }
+        .btn-fashion:hover { background: var(--accent); }
+
+        /* --- SCROLLING MARQUEE --- */
+        .marquee { background: var(--text); color: white; padding: 15px 0; overflow: hidden; white-space: nowrap; }
+        .marquee p { display: inline-block; font-size: 1.5rem; font-family: 'Bodoni Moda'; text-transform: uppercase; animation: scroll 20s linear infinite; }
+        @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+        /* --- ABOUT (ASYMMETRICAL) --- */
+        .about-sec { padding: 120px 5%; display: flex; gap: 80px; align-items: center; }
+        .about-img-wrap { width: 45%; position: relative; }
+        .about-img-wrap img { width: 100%; display: block; }
+        .floating-box {
+            position: absolute; bottom: -50px; right: -50px; background: white; 
+            padding: 40px; border: 1px solid #eee; max-width: 250px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        .about-text { width: 55%; }
+        .about-text h2 { font-size: 3.5rem; margin-bottom: 30px; }
+        .about-text p { margin-bottom: 20px; font-size: 1.1rem; color: #555; }
+
+        /* --- SERVICES LIST --- */
+        .services-sec { padding: 100px 5%; background: var(--gray); }
+        .s-header { text-align: center; margin-bottom: 80px; }
+        .service-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 40px 0; border-bottom: 1px solid #ccc; transition: 0.3s; cursor: pointer;
+        }
+        .service-row:hover { padding-left: 20px; background: white; border-color: var(--accent); }
+        .s-num { font-family: 'Bodoni Moda'; font-size: 2rem; color: #ccc; margin-right: 30px; }
+        .s-title { font-size: 2rem; font-family: 'Bodoni Moda'; flex-grow: 1; }
+        .s-desc { font-size: 0.9rem; max-width: 300px; color: #666; text-align: right; }
+
+        /* --- GALLERY (MOSAIC) --- */
+        .gallery-sec { padding: 100px 2%; }
+        .g-header { text-align: center; margin-bottom: 60px; font-size: 3rem; }
+        .mosaic-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+        }
+        .m-item { position: relative; overflow: hidden; height: 500px; }
+        .m-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; filter: grayscale(100%); }
+        .m-item:hover img { transform: scale(1.05); filter: grayscale(0%); }
+        
+        .tall { grid-row: span 2; height: 1020px; }
+        .wide { grid-column: span 2; }
+
+        /* --- REVIEWS --- */
+        .reviews { padding: 120px 10%; text-align: center; background: var(--text); color: white; }
+        .quote { font-size: 2.5rem; font-family: 'Bodoni Moda'; line-height: 1.4; margin-bottom: 30px; }
+        .author { font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+
+        /* --- FOOTER --- */
+        footer { padding: 80px 5%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; border-top: 1px solid #eee; }
+        .f-group h4 { margin-bottom: 20px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .f-group ul { list-style: none; }
+        .f-group li { margin-bottom: 10px; color: #666; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
+        .f-group li:hover { color: var(--accent); }
+        
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; padding-top: 100px; }
+            .hero-img { display: none; }
+            .about-sec { flex-direction: column; }
+            .about-img-wrap, .about-text { width: 100%; }
+            .mosaic-grid { grid-template-columns: 1fr; }
+            .tall, .wide { grid-column: auto; grid-row: auto; height: 400px; }
+            footer { grid-template-columns: 1fr 1fr; }
+            .nav-items { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader">DEMO.</div>
+
+    <nav>
+        <a href="#" class="logo">DEMO<span style="color:var(--accent)">.</span>PHOTO</a>
+        <div class="nav-items">
+            <a href="#work">Work</a>
+            <a href="#about">Studio</a>
+            <a href="#services">Services</a>
+            <a href="https://wa.me/919234403481" style="color:var(--accent)">Book Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-text" data-aos="fade-right">
+            <h1>UNPOSED<br>REALITY.</h1>
+            <p>Editorial wedding & fashion photography for the modern aesthetic. Based in Mumbai.</p>
+            <a href="#work" class="btn-fashion">View Collections</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1964" class="hero-img" alt="Fashion">
+    </section>
+
+    <div class="marquee">
+        <p>MUMBAI • DELHI • LONDON • PARIS • DUBAI • EDITORIAL WEDDING PHOTOGRAPHY • FASHION PORTRAITS • MUMBAI •</p>
+    </div>
+
+    <!-- About -->
+    <section class="about-sec" id="about">
+        <div class="about-img-wrap" data-aos="fade-up">
+            <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?q=80&w=1000" alt="Photographer">
+            <div class="floating-box">
+                <h4 class="serif">The Vision</h4>
+                <p style="font-size:0.8rem; margin-top:10px;">To turn fleeting moments into timeless magazine-worthy art.</p>
+            </div>
+        </div>
+        <div class="about-text" data-aos="fade-left">
+            <h2>Not Just Photos.<br>Art.</h2>
+            <p>We reject the standard "smile at the camera" approach. We believe in movement, blur, grain, and high-flash energy.</p>
+            <p>Whether it's your wedding day or a brand campaign, we bring an editorial eye to every shot.</p>
+            <br>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Signature_sample.svg" style="width:150px; opacity: 0.5;">
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-sec" id="services">
+        <div class="s-header">
+            <h2 class="serif" style="font-size: 3rem;">Capabilities</h2>
+        </div>
+        
+        <div class="service-row" data-aos="fade-up">
+            <div class="s-num">01</div>
+            <div class="s-title">Editorial Wedding</div>
+            <div class="s-desc">Vogue-style coverage for your big day. Candid, raw, and stylish.</div>
+        </div>
+
+        <div class="service-row" data-aos="fade-up" data-aos-delay="100">
+            <div class="s-num">02</div>
+            <div class="s-title">Fashion Campaign</div>
+            <div class="s-desc">High-end shoots for clothing brands, jewelry, and designers.</div>
+        </div>
+
+        <div class="service-row" data-aos="fade-up" data-aos-delay="200">
+            <div class="s-num">03</div>
+            <div class="s-title">Portrait Session</div>
+            <div class="s-desc">Studio or location shoots for influencers and artists.</div>
+        </div>
+
+        <div class="service-row" data-aos="fade-up" data-aos-delay="300">
+            <div class="s-num">04</div>
+            <div class="s-title">Motion Picture</div>
+            <div class="s-desc">Short-form fashion films and wedding teasers.</div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery-sec" id="work">
+        <h2 class="g-header serif">Selected Works</h2>
+        <div class="mosaic-grid">
+            <div class="m-item tall" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?q=80&w=1000"></div>
+            <div class="m-item" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000"></div>
+            <div class="m-item" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1550614000-4b9519e02c61?q=80&w=1000"></div>
+            <div class="m-item wide" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1551462147-37885acc36f1?q=80&w=1000"></div>
+            <div class="m-item" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1616091216791-a5360b5fc78a?q=80&w=1000"></div>
+            <div class="m-item" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000"></div>
+            <div class="m-item wide" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1000"></div>
+            <div class="m-item" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1000"></div>
+        </div>
+    </section>
+
+    <!-- Review -->
+    <section class="reviews">
+        <div data-aos="fade-up">
+            <div class="quote">"An absolute visionary. The photos look like they belong in a museum."</div>
+            <div class="author">Karan & Priya, Mumbai</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="f-group">
+            <h2 class="serif" style="font-size:1.5rem; margin-bottom:15px;">DEMO.</h2>
+            <p style="color:#888; font-size:0.85rem;">Creating visual legacies.</p>
+        </div>
+        <div class="f-group">
+            <h4>Sitemap</h4>
+            <ul>
+                <li>Home</li>
+                <li>Portfolio</li>
+                <li>Journal</li>
+                <li>Contact</li>
+            </ul>
+        </div>
+        <div class="f-group">
+            <h4>Socials</h4>
+            <ul>
+                <li>Instagram</li>
+                <li>Pinterest</li>
+                <li>Vimeo</li>
+                <li>LinkedIn</li>
+            </ul>
+        </div>
+        <div class="f-group">
+            <h4>Studio</h4>
+            <ul>
+                <li>+91 92344 03481</li>
+                <li>info@demophoto.com</li>
+                <li>Mumbai, India</li>
+            </ul>
+            <a href="https://wa.me/919234403481" class="btn-fashion" style="margin-top:20px; text-align:center;">WhatsApp Us</a>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        
+        window.addEventListener('load', () => {
+            document.getElementById('loader').style.transform = 'translateY(-100%)';
+        });
+    </script>
+</body>
+</html>
